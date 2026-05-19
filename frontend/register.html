@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Register</h1>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="register()">
+
+            Register
+
+        </button>
+
+    </div>
+
+    <script>
+
+        function register() {
+
+            const username = document.getElementById("username").value;
+
+            const password = document.getElementById("password").value;
+
+            localStorage.setItem("username", username);
+
+            localStorage.setItem("password", password);
+
+            alert("Registration Successful");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

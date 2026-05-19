@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Create Post</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create Blog Post</h1>
+
+        <input type="text" id="title" placeholder="Post Title">
+
+        <textarea id="content" placeholder="Write your blog here"></textarea>
+
+        <button onclick="createPost()">
+
+            Publish Post
+
+        </button>
+
+    </div>
+
+    <script>
+
+        function createPost() {
+
+            const title = document.getElementById("title").value;
+
+            const content = document.getElementById("content").value;
+
+            let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+            posts.push({
+
+                title: title,
+
+                content: content
+
+            });
+
+            localStorage.setItem("posts", JSON.stringify(posts));
+
+            alert("Post Published");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
